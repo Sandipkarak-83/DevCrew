@@ -516,6 +516,34 @@
   line-height: 1.5;
 }
 
+.auth-success {
+  margin: -2px 0 0;
+  color: var(--palette-indigo);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.auth-forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -8px;
+}
+
+.auth-forgot-link,
+.auth-switch button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--palette-indigo);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-forgot-link {
+  font-size: 11px;
+}
+
 .auth-switch {
   margin: 22px 0 0;
   color: var(--app-muted);
@@ -524,6 +552,7 @@
 }
 
 .auth-switch a,
+.auth-switch button,
 .auth-terms a {
   color: var(--palette-indigo);
   font-weight: 700;
@@ -531,6 +560,8 @@
 }
 
 .auth-switch a:hover,
+.auth-switch button:hover,
+.auth-forgot-link:hover,
 .auth-terms a:hover {
   text-decoration: underline;
 }

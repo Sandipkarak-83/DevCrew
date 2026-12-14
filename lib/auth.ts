@@ -1,7 +1,9 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { emailOTP } from "better-auth/plugins";
 import { db } from "@/db";
 import { accounts, sessions, users, verifications } from "@/db/schema";
+import { sendEmailOTP } from "@/lib/sendgrid";
 
 const secret = process.env.AUTH_SECRET_KEY ?? process.env.BETTER_AUTH_SECRET;
 
@@ -33,6 +35,15 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
   },
+  plugins: [
+    emailOTP({
+      sendVerificationOTP: sendEmailOTP,
+      otpLength: 6,
+      expiresIn: 300,
+      allowedAttempts: 3,
+      storeOTP: "hashed",
+    }),
+  ],
   account: {
     accountLinking: {
       enabled: true,
