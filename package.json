@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/next.cjs dev --webpack",
-    "build": "node scripts/next.cjs build",
+    "build": "next build",
     "start": "node scripts/next.cjs start",
     "lint": "next lint",
     "test": "vitest run",
